@@ -1,0 +1,23 @@
+PCA — ALGORITMOS EM GRAFOS E ANÁLISE DE FLUXO DE DADOS | AULA 10
+Reescrita explicativa das anotações pessoais de abril/maio de 2026.
+
+1. Representações
+Um grafo G=(V,E) possui vértices V e arestas E. Em um grafo orientado, as arestas têm direção. Uma lista de adjacências armazena os vizinhos; ocupa O(|V|+|E|). Uma matriz de adjacências ocupa Θ(|V|²) e permite consultar uma aresta em O(1). A matriz de um grafo não orientado é simétrica.
+
+2. Busca em largura (BFS)
+Usa uma fila FIFO; começa no vértice origem, explora seus vizinhos e depois os vizinhos ainda não visitados, nível por nível. Calcula as menores distâncias em número de arestas em grafos sem pesos. A complexidade com listas é O(|V|+|E|).
+
+3. Busca em profundidade (DFS)
+Usa recursão ou pilha LIFO. Explora um caminho até não haver vizinhos novos e retrocede. Pode registrar tempos de descoberta e finalização, detectar ciclos e auxiliar na identificação de componentes. Complexidade O(|V|+|E|) usando listas de adjacências.
+Em um DAG (grafo direcionado acíclico), uma ordenação topológica produz uma ordem que respeita todas as dependências. Ela pode ser obtida por DFS ou remoção sucessiva dos vértices com grau de entrada zero.
+
+4. Árvore geradora mínima (MST)
+Em um grafo conectado, não orientado e ponderado, conecta todos os vértices com |V|-1 arestas, sem ciclos, minimizando a soma dos pesos. Prim e Kruskal são estratégias clássicas; a MST não é necessariamente uma árvore de menores caminhos a partir de uma origem.
+
+5. Análise de fluxo de dados
+O grafo de fluxo de controle representa instruções ou blocos e seus possíveis sucessores. Conjuntos GEN e KILL modelam fatos gerados ou invalidados por uma instrução.
+Em uma análise backward de expressões muito ocupadas, por exemplo:
+ OUT[S] = interseção dos IN[P] para os sucessores P de S
+ IN[S] = GEN[S] união (OUT[S] menos KILL[S])
+A direção e o operador de combinação dependem do problema. Outras análises, como variáveis vivas, usam união. Resolve-se por iteração até um ponto fixo.
+Aplicações incluem otimizações de código, identificação de expressões reutilizáveis e verificação de propriedades estáticas.

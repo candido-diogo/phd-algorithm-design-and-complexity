@@ -1,0 +1,10 @@
+n,pixels,algorithm,time_s,vegetation_pixels,execution_mode,speedup_vs_dc_seq
+64,4096,baseline,0.001651,3551,sequential,
+64,4096,dc_seq,0.001825,3551,divide_conquer_sequential,1.000000
+64,4096,dc_parallel,0.248792,3551,ProcessPoolExecutor,0.007335
+128,16384,baseline,0.017700,13109,sequential,
+128,16384,dc_seq,0.017465,13109,divide_conquer_sequential,1.000000
+128,16384,dc_parallel,0.310293,13109,ProcessPoolExecutor,0.056287
+256,65536,baseline,0.059316,45017,sequential,
+256,65536,dc_seq,0.060992,45017,divide_conquer_sequential,1.000000
+256,65536,dc_parallel,0.378414,45017,ProcessPoolExecutor,0.161177

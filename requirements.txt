@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+pystac-client
+planetary-computer
+odc-stac
+geopandas
+shapely
+folium
+rioxarray
+rasterio
+xarray
+dask[complete]

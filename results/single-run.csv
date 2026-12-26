@@ -1,0 +1,4 @@
+n,pixels,algorithm,time_s,vegetation_pixels,area_m2,speedup_vs_dc_seq
+256,65536,baseline,0.099258,45017,4501700,
+256,65536,dc_seq,0.064374,45017,4501700,1.000000
+256,65536,dc_parallel,0.425446,45017,4501700,0.151309

@@ -1,0 +1,29 @@
+PCA — KNAPSACK (MOCHILA 0/1) | ANOTAÇÕES DE AULA 09
+Reescrita de notas pessoais com correções de inconsistências numéricas.
+
+1. Problema
+Cada item i tem valor v[i] e peso inteiro positivo w[i]. Dada a capacidade W, escolher um subconjunto de itens que maximize o valor sem superar W. Cada item pode ser escolhido no máximo uma vez.
+
+2. Estado e recorrência
+dp[i,c] é o maior valor obtido com os i primeiros itens e capacidade c.
+dp[0,c]=0; dp[i,0]=0.
+Se w[i]>c, dp[i,c]=dp[i-1,c].
+Caso contrário, dp[i,c]=max(dp[i-1,c], v[i]+dp[i-1,c-w[i]]).
+A primeira alternativa não inclui o item i; a segunda inclui.
+
+3. Exemplo das anotações
+Capacidade W=6. Itens (valor, peso): 1=(60,1), 2=(100,2), 3=(120,4), 4=(90,3), 5=(100,1).
+O valor do item 5 foi registrado de formas diferentes na anotação; adotamos 100, que é o valor utilizado nos cálculos finais originais.
+Tabela corrigida:
+i \ c | 0 | 1 | 2 | 3 | 4 | 5 | 6
+0     | 0 | 0 | 0 | 0 | 0 | 0 | 0
+1     | 0 |60 |60 |60 |60 |60 |60
+2     | 0 |60 |100|160|160|160|160
+3     | 0 |60 |100|160|160|180|220
+4     | 0 |60 |100|160|160|190|250
+5     | 0 |100|160|200|260|260|290
+
+A solução ótima vale 290: itens 2, 4 e 5, peso 2+3+1=6, valor 100+90+100=290. Reconstituímos a solução comparando cada célula com a linha anterior; quando o valor muda, o item foi selecionado (em caso de empate, pode-se seguir uma das escolhas ótimas).
+
+4. Análise de complexidade
+O preenchimento de uma tabela com (n+1)*(W+1) células custa Θ(nW) tempo e espaço. Podemos usar O(W) espaço ao atualizar capacidades em ordem decrescente. O algoritmo é exato e pseudopolinomial, pois W pode ser exponencial em relação à quantidade de bits da entrada. Não é uma heurística.

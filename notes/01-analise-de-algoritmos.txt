@@ -1,0 +1,24 @@
+PROJETO E COMPLEXIDADE DE ALGORITMOS — PCA | PPGI/UnB | 2026.1
+ANOTAÇÕES DE ESTUDO: ANÁLISE DE ALGORITMOS E RECORRÊNCIAS
+Reorganização das anotações de aula de Diogo de Santana Candido, incluindo correções conceituais.
+
+1. Medição e classificação de custos
+Ao analisar um algoritmo, identificamos o tamanho n da entrada e a operação dominante. T(n) representa o número de operações, não necessariamente o tempo em segundos. A análise empírica mede o tempo de execução e deve indicar instâncias, ambiente e condições de comparação.
+O(g(n)) é um limite superior assintótico; Ω(g(n)) é um limite inferior; Θ(g(n)) é um limite justo (superior e inferior). Não são sinônimos de pior, melhor e caso médio.
+Crescimento típico: constante, logarítmico, linear, n log n, quadrático, cúbico, exponencial.
+
+2. Recorrências e método de substituição
+Um algoritmo recursivo pode ser analisado pela soma dos custos dos subproblemas e do trabalho local. Exemplo de custo de ordenação por intercalação: T(n)=2T(n/2)+Θ(n), para n potência de 2, com T(1)=Θ(1). Para valores ímpares, os subproblemas têm tamanhos floor(n/2) e ceil(n/2); a ordem permanece Θ(n log n).
+No método de substituição, propomos um limite, demonstramos por indução e verificamos a condição inicial. Uma hipótese de limite para n log n deve ser estabelecida a partir de um n adequado, pois log(1)=0; o caso n=1 é tratado separadamente.
+O Teorema Mestre compara o trabalho da divisão T(n)=aT(n/b)+f(n) com n^(log_b a), respeitadas as condições de cada caso.
+
+3. Método científico e comparação
+Uma hipótese inicial pode surgir por abdução. A indução generaliza observações, enquanto a dedução deriva consequências de premissas. Resultados empíricos sustentam ou enfraquecem hipóteses, mas não provam universalmente a correção de algoritmos.
+Para comparar abordagens, definir um problema comum e uma linha de base; explicar a operação dominante; variar tamanho da entrada; verificar que todos os métodos produzem resultados equivalentes. Medidas de tempo devem ser repetidas e interpretadas com cautela.
+
+4. Complexidade computacional
+P: problemas de decisão resolvíveis em tempo polinomial.
+NP: problemas de decisão com certificados verificáveis em tempo polinomial.
+P está contida em NP; não se sabe se P=NP. Problemas combinatórios não são necessariamente intratáveis. Um algoritmo exato pode ter solução polinomial, pseudopolinomial ou exponencial, conforme o problema e a forma de codificar a entrada.
+NP-difícil: ao menos tão difícil quanto todo problema de NP sob a redução adotada; NP-completo: NP-difícil e pertencente a NP.
+Uma busca exaustiva pode examinar exponencialmente muitas possibilidades, mas não determina por si só a complexidade do problema.

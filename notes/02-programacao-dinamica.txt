@@ -1,0 +1,22 @@
+PCA — PROGRAMAÇÃO DINÂMICA | ANOTAÇÕES DE AULA 08
+Reescrita explicativa das anotações de Diogo de Santana Candido.
+
+1. Ideia central
+Programação dinâmica (PD) resolve subproblemas sobrepostos e armazena suas soluções. Quando a solução ótima pode ser construída a partir de soluções ótimas de subproblemas (subestrutura ótima), a reutilização evita recalcular estados.
+
+Top-down com memoização: a recursão começa no problema maior, consulta o cache e calcula apenas os estados necessários.
+Bottom-up com tabulação: estados menores são calculados antes dos maiores em uma ordem que respeita as dependências.
+
+2. Corte de barras (rod cutting)
+Uma barra de tamanho n pode ser dividida em pedaços. p[i] é o preço de um pedaço de tamanho i. Queremos maximizar a receita, não obrigatoriamente o número de cortes.
+
+r[0] = 0
+r[j] = max, para 1 <= i <= j, de (p[i] + r[j-i]).
+
+Exemplo das anotações: n=3 e preços p[1]=1, p[2]=5, p[3]=8.
+r[1]=1; r[2]=max(1+1,5)=5; r[3]=max(1+5,5+1,8)=8.
+A melhor receita é 8, obtida sem cortar a barra.
+A recursão ingênua pode ser exponencial; com PD tabulada ou memoizada o custo é Θ(n²) e o espaço é Θ(n). Para recuperar os cortes, registre a primeira escolha que maximizou cada estado e percorra as escolhas até atingir zero.
+
+3. Aplicação a outros problemas
+Definir estados, casos-base, recorrência, ordem de preenchimento e reconstrução da solução. A mochila 0/1 usa dois parâmetros: número de itens disponíveis e capacidade; está detalhada na próxima anotação.
